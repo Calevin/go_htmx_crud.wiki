@@ -178,3 +178,10 @@ SELECT t.* FROM tags t
 JOIN note_tags nt ON t.id = nt.tag_id
 WHERE nt.note_id = ?;
 ```
+
+Explicación de la sintaxis de sqlc:
+
+* ```-- name: CreateTag :one```: Define una función llamada ```CreateTag```. El comando ```:one``` le dice a ```sqlc``` que espera una única fila como resultado.
+* ```:many```: Espera múltiples filas como resultado (generará un slice).
+* ```:exec```: La consulta no devuelve filas (por ejemplo, UPDATE o DELETE).
+* ```RETURNING *```: Es una sintaxis de SQL (soportada por SQLite y Postgres) que devuelve la fila que se acaba de insertar.
