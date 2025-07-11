@@ -71,3 +71,36 @@ Uso basico
 
 	return db
 ```
+
+## Instalar sqlc
+```
+go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+```
+Crear archivos ```schema y query```
+```
+mkdir -p sql/schema sql/queries
+touch sql/schema/schema.sql
+touch sql/queries/query.sql
+```
+
+Creación archivo sqlc.yaml. Este archivo le dice a sqlc dónde encontrar los archivos SQL y dónde colocar el código Go generado.
+```yaml
+# sqlc.yaml
+version: "2"
+sql:
+  - engine: "sqlite"
+    # Directorio con los archivos .sql que definen el esquema
+    schema: "sql/schema"
+    # Directorio con los archivos .sql que contienen las consultas
+    queries: "sql/queries"
+    gen:
+      go:
+        # Paquete Go que se generará
+        package: "db"
+        # Directorio de salida para el código Go
+        out: "internal/db"
+        # Habilita la generación de la interfaz Queries, útil para mocks
+        emit_interface: true
+        # Genera los struct tags para JSON, útil para APIs
+        emit_json_tags: true
+```
