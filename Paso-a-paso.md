@@ -185,3 +185,18 @@ Explicación de la sintaxis de sqlc:
 * ```:many```: Espera múltiples filas como resultado (generará un slice).
 * ```:exec```: La consulta no devuelve filas (por ejemplo, UPDATE o DELETE).
 * ```RETURNING *```: Es una sintaxis de SQL (soportada por SQLite y Postgres) que devuelve la fila que se acaba de insertar.
+
+Ejecutar generador
+```
+sqlc generate
+```
+si no se instalo global:
+```
+~/go/bin/sqlc generate
+``` 
+
+En la carpeta ```internal/db``` se generan los archivos ```db.go  models.go  querier.go  query.sql.go```
+* ```internal/db/db.go```: Contiene la interfaz Querier y el struct Queries.
+* ```internal/db/models.go```: ¡Contiene los structs Note y Tag generados a partir del esquema (Ya puedes eliminar el archivo internal/models/models.go que se creo manualmente)
+* ```internal/db/query.sql.go```: Contiene la implementación de cada consulta que se definió, con código Go seguro y tipado.
+
